@@ -1,0 +1,107 @@
+
+/* A fixed frame lets each place cut in as its story crosses the reading line. */
+.destination-page{--frame-top:90px}
+.scene-rail{display:grid;grid-template-columns:minmax(0,1.16fr) minmax(0,.84fr);align-items:start;gap:clamp(24px,5vw,84px);margin-top:35px}
+.scene-sticky{position:sticky;top:var(--frame-top);align-self:start;min-width:0;z-index:2}
+.scene-screen{position:relative;display:block;isolation:isolate;width:100%;height:clamp(340px,62svh,660px);padding:0;border:0;border-radius:9px;overflow:hidden;background:#44352b;color:#fff4e8;text-align:left;touch-action:manipulation}
+.scene-screen:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#20160fe8 0%,#20160f63 42%,transparent 72%);z-index:-1;pointer-events:none}
+.scene-photo-layer{position:absolute;inset:0;display:block;opacity:0;transform:scale(1.057);transition:opacity 560ms cubic-bezier(.23,.72,.29,1),transform 1050ms cubic-bezier(.16,1,.3,1);z-index:-2}
+.scene-photo-layer.is-current{opacity:1;transform:scale(1)}
+.scene-photo-layer img{height:100%;width:100%;object-position:var(--scene-focus,center)}
+.scene-screen-copy{position:absolute;bottom:0;left:0;right:0;padding:20px 62px clamp(17px,3.1vw,38px) clamp(17px,3.1vw,38px);pointer-events:none}
+.scene-screen-copy strong{font:400 clamp(2.1rem,4.7vw,5rem)/.98 var(--serif);display:block;letter-spacing:-.048em;text-wrap:balance}
+#scene-screen-location{display:block;color:#ffdab5;font-weight:650;font-size:.87rem;margin-bottom:7px}
+.scene-expand{position:absolute;display:grid;place-items:center;right:16px;bottom:16px;width:40px;height:40px;border-radius:50%;background:#38271fd9;color:#fff4e8;border:1px solid #fff4e898;transition:background 170ms}
+.scene-screen:hover .scene-expand,.scene-screen:active .scene-expand{background:#8d4b2b}
+.scene-controls,.place-pop-controls{display:flex;gap:11px;align-items:center;margin-top:9px}
+.scene-icon{border:1px solid #9b755d;background:#fff4e8;width:44px;height:44px;padding:0;border-radius:50%;display:inline-grid;place-items:center;flex:none;transition:background .2s,color .2s}
+.scene-icon:hover:not(:disabled){background:#49352e;color:#fff4e8}
+.scene-icon:disabled{opacity:.36;cursor:default}
+.scene-progress{display:flex;flex:1;gap:4px;align-items:center}
+.scene-progress span{height:3px;flex:1;border-radius:4px;background:#dbbea9;transition:background .26s}
+.scene-progress .is-past{background:#a55434}
+#scene-count,#place-count{min-width:59px;font-size:.88rem;font-variant-numeric:tabular-nums;font-weight:750;color:#794a36;text-align:center}
+.scene-step{display:flex;align-items:center;min-height:clamp(370px,70svh,690px);border-top:1px solid #d5b6a1;cursor:pointer;isolation:isolate}
+.scene-step:last-child{border-bottom:1px solid #d5b6a1}
+.scene-step-inner{padding:37px 0;position:relative;transform:translateY(10px);transition:transform .49s cubic-bezier(.16,1,.3,1)}
+.scene-step[aria-current=step] .scene-step-inner,.scene-step:focus-within .scene-step-inner{transform:none}
+.scene-step-num{font:400 clamp(1.95rem,3vw,3.1rem)/1 var(--serif);font-variant-numeric:tabular-nums;color:#935130;margin-bottom:24px}
+.scene-step-loc{color:#8b492e;text-transform:uppercase;font-size:.84rem;font-weight:750;letter-spacing:.10em;margin-bottom:8px}
+.scene-title-button{padding:0;background:none;border:0;text-align:left;font:inherit;display:inline-block;touch-action:manipulation}
+.scene-step h3{font-size:clamp(2.5rem,4.7vw,5.2rem);letter-spacing:-.052em;text-wrap:balance;margin:0 0 12px}
+.scene-step-description{font-size:clamp(1rem,1.5vw,1.24rem)}
+.scene-step-detail{margin:12px 0 16px;color:#724731;font-weight:650}
+.scene-pop-trigger{display:inline-flex;align-items:center;gap:6px;border:1px solid #af7f62;border-radius:99px;background:transparent;min-height:44px;padding:8px 14px;text-align:left;font-weight:700;touch-action:manipulation}
+.scene-pop-trigger:hover{background:#f8d9c2}
+.scene-pop-trigger:active,.scene-title-button:active{color:#9a4f2f}
+html:has(.destination-page){scrollbar-gutter:stable}
+body:has(.scene-dialog[open]){overflow:hidden}
+.scene-dialog{border:1px solid #c9a48d;border-radius:18px;background:var(--cream);color:var(--ink);width:min(950px,calc(100% - 32px));max-height:min(88svh,850px);max-width:none;overflow:auto;margin:auto;padding:0;box-shadow:0 24px 70px #291e15a3}
+.scene-dialog::backdrop{background:#1c130de0;animation:scene-dim .28s ease-out both}
+.scene-dialog[open]{animation:scene-pop .52s both}
+.place-dialog-shell{position:relative}
+#place-close{position:absolute;top:10px;right:10px;z-index:5;box-shadow:0 3px 9px #49352e26}
+.place-pop-content{display:grid;grid-template-columns:1.05fr .95fr}
+.place-pop-image{overflow:hidden;min-height:390px;background:#57473b}
+.place-pop-image img{height:100%;max-height:68svh}
+.place-pop-body{align-self:center;padding:clamp(24px,4vw,47px);padding-top:56px}
+.place-pop-body h3{font-size:clamp(2.15rem,4.5vw,4.4rem);letter-spacing:-.052em;text-wrap:balance;margin-bottom:12px}
+.place-pop-body .photo-note{margin-bottom:12px}
+.place-pop-body .pill{margin-top:3px}
+.place-pop-controls{justify-content:center;gap:19px;margin:0;padding:9px 12px;background:var(--paper);border-top:1px solid #dfc2af}
+@keyframes scene-dim{from{opacity:0}to{opacity:1}}
+@keyframes scene-pop{0%{opacity:0;transform:translateY(35px) scale(.88,.77);animation-timing-function:cubic-bezier(.18,.9,.31,1)}54%{opacity:1;transform:translateY(-9px) scale(1.018,1.034);animation-timing-function:ease-in-out}78%{transform:translateY(3px) scale(.998,.986);animation-timing-function:ease-out}100%{opacity:1;transform:none}}
+@media(max-width:760px){
+ .destination-page{--frame-top:60px}
+ .scene-rail{display:block;margin-top:24px}
+ .scene-sticky{padding:7px 0;background:var(--cream)}
+ .scene-screen{height:clamp(197px,34svh,310px);border-radius:6px}
+ .scene-screen-copy{padding:14px 52px 13px 13px}
+ .scene-screen-copy strong{font-size:clamp(1.7rem,6.4vw,2.75rem)}
+ #scene-screen-location{font-size:.75rem;margin-bottom:3px}
+ .scene-expand{right:9px;bottom:10px;width:35px;height:35px}
+ .scene-controls{margin-top:5px}
+ .scene-step{min-height:clamp(290px,53svh,530px)}
+ .scene-step-inner{padding:26px 0}
+ .scene-step h3{font-size:clamp(2.2rem,10vw,3.95rem)}
+ .scene-step-num{margin-bottom:12px}
+ .place-pop-content{grid-template-columns:1fr}
+ .place-pop-image{min-height:0}
+ .place-pop-image img{height:clamp(140px,31svh,260px)}
+ .place-pop-body{padding:18px 19px 21px}
+ .place-pop-body h3{font-size:clamp(2rem,8vw,3.25rem)}
+}
+@media(prefers-reduced-motion:reduce){
+ .scene-photo-layer,.scene-step-inner{transform:none}
+ .scene-dialog[open],.scene-dialog::backdrop{animation:none}
+}
+
+/* Long visit guides scroll within the pop-up; close and place controls stay put. */
+.guide-dialog{overflow:hidden}
+.guide-dialog .place-dialog-shell{display:grid;grid-template-rows:minmax(0,1fr) auto;max-height:min(88svh,850px)}
+.guide-dialog .place-pop-content{overflow:auto;overscroll-behavior:contain;align-items:start}
+.guide-dialog .place-pop-image{position:sticky;top:0;height:clamp(345px,70svh,680px);min-height:0}
+.guide-dialog .place-pop-image img{height:100%;max-height:none}
+.guide-dialog .place-pop-body{padding-top:55px;align-self:start}
+.guide-dialog .place-pop-body h3{font-size:clamp(2rem,3.9vw,3.75rem)}
+.guide-section{border-top:1px solid #dfc2af;margin-top:13px;padding-top:10px}
+.guide-section h4{font-size:1rem;line-height:1.3;margin:0 0 4px}
+.guide-section ul{padding-left:1.2em;margin:5px 0 0}
+.guide-section li+li{margin-top:3px}
+.guide-links,.slide-link-actions{display:flex;align-items:center;flex-wrap:wrap;gap:10px 13px;margin-top:15px}
+.guide-source{font-size:.86rem}
+.map-about{margin-top:10px}
+.map-outline{background:transparent;border-color:#98694d;color:var(--ink)}
+.map-outline:hover{background:#ffd9bf}
+.gallery-place-details{display:flex;margin:0 auto 6px}
+.gallery-credits{margin-top:24px;border-top:1px solid #d6b5a0;padding-top:12px}
+.gallery-credits summary{cursor:pointer;max-width:max-content;font-weight:700}
+.gallery-credits p{margin-top:8px}
+.gallery-credits li{margin-bottom:3px}
+.footer-close{text-align:center}
+.footer-close p{margin-left:auto;margin-right:auto}
+@media(max-width:760px){
+ .guide-dialog .place-pop-image{position:static;height:clamp(155px,30svh,255px)}
+ .guide-dialog .place-pop-body{padding:16px 18px 22px}
+ .guide-links{gap:10px}
+}

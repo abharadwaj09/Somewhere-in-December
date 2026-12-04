@@ -1,0 +1,155 @@
+{
+  "hero": {
+    "key": "hero",
+    "file": "Rock Beach.jpg",
+    "author": "Barkave Balusamy",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Rock_Beach.jpg",
+    "description": "Rock Beach sunset in Pondicherry"
+  },
+  "temple": {
+    "key": "temple",
+    "file": "Thiruvannamalai, Arunachalesvara Temple, Annamalaiyar Temple, Panoramic view, India.jpg",
+    "author": "Vyacheslav Argenberg",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Thiruvannamalai,_Arunachalesvara_Temple,_Annamalaiyar_Temple,_Panoramic_view,_India.jpg",
+    "description": "A Hindu temple dedicated to the deity Shiva covers 10 hectares, and is one of the largest in India. It houses four gateway towers, gopurams. The tallest tower has 11 stories and a height of 66 metres, making it one of the tallest temple towers in India. Arunachalesvara Temple. Annamalaiyar Temple. Thiruvannamalai, India."
+  },
+  "hill": {
+    "key": "hill",
+    "file": "Arunachala.JPG",
+    "author": "Poetseer",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Arunachala.JPG",
+    "description": "Arunachala Hill / Annamalai Hill"
+  },
+  "white": {
+    "key": "white",
+    "file": "Streets of White town, Puducherry.jpg",
+    "author": "iMahesh",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Streets_of_White_town,_Puducherry.jpg",
+    "description": "Streets of White town, Puducherry"
+  },
+  "rock": {
+    "key": "rock",
+    "file": "Rock Beach in Puducherry.jpg",
+    "author": "Devanshi07",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Rock_Beach_in_Puducherry.jpg",
+    "description": "Promenade Beach (or, known as, \"Rock Beach\") is the popular stretch of beachfront in Puducherry  India, along the Bay of Bengal. It is a 1.2-kilometer-long stretch in Puducherry, starts from War Memorial and end at Dupleix Park on the Goubert Avenue.It is bordered by a street with restaurants, this scenic, rocky beach draws crowds during the evening. Amazing View , Peaceful environment , Nature's gift super combination. Tourist can enjoy amazing view at rock beach. It's bordered by a street with restaurants so tourist can enjoy food with nice view. Sunrise and sunset is attraction moments for visitors. Night time is best time to visit rock beach."
+  },
+  "serenity": {
+    "key": "serenity",
+    "file": "Early morning at Serenity Beach Puducherry.jpg",
+    "author": "Jerrygoyal",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Early_morning_at_Serenity_Beach_Puducherry.jpg",
+    "description": "Early morning at Serenity Beach Puducherry"
+  },
+  "eden": {
+    "key": "eden",
+    "file": "Eden beach.jpg",
+    "author": "Msvicky1997",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Eden_beach.jpg",
+    "description": "eden beach, pondicherry"
+  },
+  "paradise": {
+    "key": "paradise",
+    "file": "Paradise beach in pondicherry.jpg",
+    "author": "Ehteshaam Khatri",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Paradise_beach_in_pondicherry.jpg",
+    "description": "Paradise beach in pondicherry"
+  },
+  "river": {
+    "key": "river",
+    "file": "Ariyankuppam river, Pondicherry.jpg",
+    "author": "Ariharan08",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Ariyankuppam_river,_Pondicherry.jpg",
+    "description": "Pondicherry, India"
+  },
+  "boats": {
+    "key": "boats",
+    "file": "Cafe in Chunnambar Boat House (32811000832).jpg",
+    "author": "Manish Sharma from Delhi, India",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Cafe_in_Chunnambar_Boat_House_(32811000832).jpg",
+    "description": "Beautiful cafe in Chunnambar Boat House"
+  },
+  "night": {
+    "key": "night",
+    "file": "Night views of the Promenade Beach in Pondicherry 05.jpg",
+    "author": "Pinakpani",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Night_views_of_the_Promenade_Beach_in_Pondicherry_05.jpg",
+    "description": "Night views of the Promenade Beach in Pondicherry"
+  },
+  "hyderabad": {
+    "key": "hyderabad",
+    "file": "Charminar Hyderabad 1.jpg",
+    "author": "DidierTais",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Charminar_Hyderabad_1.jpg",
+    "description": "Charminar at Hyderabad, India"
+  },
+  "twilight": {
+    "key": "twilight",
+    "file": "Night views of the Promenade Beach in Pondicherry 11.jpg",
+    "author": "Pinakpani",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Night_views_of_the_Promenade_Beach_in_Pondicherry_11.jpg",
+    "description": "Night views of the Promenade Beach in Pondicherry"
+  },
+  "street": {
+    "key": "street",
+    "file": "Puducherry-French Quarter-WUS02285.jpg",
+    "author": "Rainer Halama",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Puducherry-French_Quarter-WUS02285.jpg",
+    "description": "Pondicherry - French Quarter"
+  },
+  "backwater": {
+    "key": "backwater",
+    "file": "Sunset at Chunnambar.jpg",
+    "author": "Kaartic",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Sunset_at_Chunnambar.jpg",
+    "description": "Sunset."
+  },
+  "spot": {
+    "key": "spot",
+    "file": "The Spot Cafe on Puducherry beach road.jpg",
+    "author": "iMahesh",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:The_Spot_Cafe_on_Puducherry_beach_road.jpg",
+    "description": "The Spot Cafe on Puducherry beach road"
+  },
+  "yellow": {
+    "key": "yellow",
+    "file": "Doors of Pondicherry - Yellow walls, Blue gate and White frame.jpg",
+    "author": "iMahesh",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Doors_of_Pondicherry_-_Yellow_walls,_Blue_gate_and_White_frame.jpg",
+    "description": "Doors of Pondicherry - Yellow walls, Blue gate and White frame"
+  }
+}
