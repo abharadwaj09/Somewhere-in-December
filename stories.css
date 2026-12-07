@@ -66,3 +66,23 @@
 .story-open-hit:focus-visible{outline-offset:-5px}
 .story-image-text{position:relative;z-index:2;pointer-events:none}
 .story-image-text .story-action{pointer-events:auto}
+
+.home-stories .place-stories-head {
+  padding-block: 12px clamp(28px, 5vw, 64px);
+}
+.home-stories .place-stories-head h2 {
+  font-size: clamp(2.8rem, 7vw, 6rem);
+}
+.home-stories .story-image {
+  perspective: 1000px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .home-stories .story-image.arrived img {
+    animation: story-photo-depth 1.2s cubic-bezier(.16, 1, .3, 1) both;
+    transform-origin: center bottom;
+  }
+}
+@keyframes story-photo-depth {
+  from { transform: translateZ(45px) rotateX(2deg) scale(1.03); }
+  to { transform: none; }
+}

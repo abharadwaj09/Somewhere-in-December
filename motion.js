@@ -6,7 +6,6 @@
  const settling='cubic-bezier(.16,1,.3,1)';
  const shifts=[
   {selector:'.intro-top',lift:20,opacity:.35,duration:620,threshold:.24},
-  {selector:'.show-inner .slide-kicker',lift:12,opacity:.45,duration:480,threshold:.7},
   {selector:'.chapter-heading',lift:14,opacity:.38,duration:480,threshold:.65},
   {selector:'.motion-frame',lift:18,opacity:.44,duration:560,threshold:.26},
   {selector:'.itinerary-section .dates, .night-hero .shell, .map-layout',lift:16,opacity:.48,duration:530,threshold:.22},

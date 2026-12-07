@@ -1,6 +1,6 @@
 'use strict';
 const $=s=>document.querySelector(s);
-const {images,places,img,path,mapLink,directionLink,bindMenu,storyHref}=DecemberPlaces;
+const {places,img,mapLink,directionLink,bindMenu,storyHref}=DecemberPlaces;
 const plan=[
  ['10','Departure','Hyderabad to Arunachalam','hyderabad',['Start our journey from Hyderabad.','Keep the first night for travel.']],
  ['11','Arunachalam','Temple and hill','temple',['Visit Arunachaleswarar Temple for darshan.','Walk the approximately 14 km Girivalam together.']],
@@ -16,29 +16,10 @@ const cafes=[
 ];
 bindMenu();
 const placeGuide=DecemberDetails.make(places);
-const storyIndex=(name,group)=>'<div><p>'+name+'</p><ul>'+group.map(p=>'<li><a href="'+storyHref(p[0])+'">'+p[1]+'</a></li>').join('')+'</ul></div>';
+const storyIndex=(name,group)=>'<div><p>'+name+'</p><ul>'+group.map(p=>'<li><a href="'+('#'+DecemberPlaces.storyId(p[0]))+'">'+p[1]+'</a></li>').join('')+'</ul></div>';
 $('#home-story-index').innerHTML=storyIndex('Arunachalam stories',places.slice(0,2))+storyIndex('Pondicherry stories',places.slice(2));
 
-const stage=$('.show');let active=0,bank=0,timer,paint=0,visible=false,hover=false,focus=false,userPlayed=false;const reduced=matchMedia('(prefers-reduced-motion: reduce)');let play=!reduced.matches;
-const layers=[$('#frameA'),$('#frameB')];
-const dots=places.map((p,i)=>{let b=document.createElement('button');b.className='dot';b.type='button';b.setAttribute('aria-label','Show '+p[1]);b.addEventListener('click',()=>go(i,true));$('#dots').append(b);return b;});
-function refreshPlay(){const b=$('#play');b.textContent=play?'Ⅱ':'▶';b.setAttribute('aria-label',play?'Pause slideshow':'Play slideshow');}
-function syncAutoplay(){clearInterval(timer);if(play&&visible&&!hover&&!focus&&!document.hidden&&!placeGuide.isOpen())timer=setInterval(()=>go(active+1),6500);}
-function go(index,announce=false){active=(index+places.length)%places.length;const p=places[active],serial=++paint;$('#count').textContent=String(active+1).padStart(2,'0')+' / '+places.length;$('#slide-loc').textContent=p[2];$('#slide-title').textContent=p[1];$('#slide-copy').textContent=p[3];$('#slide-do').textContent=p[4];$('#slide-map').href=mapLink(p[5]);$('#slide-story').href=storyHref(p[0]);$('#slide-map').target='_blank';$('#slide-map').rel='noopener noreferrer';dots.forEach((d,i)=>d.setAttribute('aria-pressed',String(i===active)));if(announce){$('#slide-announcement').textContent='Destination '+(active+1)+' of '+places.length+': '+p[1];syncAutoplay();}
-const current=layers[bank];const incoming=layers[1-bank];const src=path(p[0]);if(current.getAttribute('src')===src)return;
-incoming.src=src;incoming.alt=images[p[0]][1];incoming.style.setProperty('--position',p[7]);incoming.hidden=false;
-const make=()=>{if(serial!==paint)return;incoming.classList.add('active');current.classList.remove('active');bank=1-bank;};if(incoming.complete&&incoming.naturalWidth)requestAnimationFrame(make);else incoming.decode().then(make,()=>{});
-}
-$('#slide-details').addEventListener('click',e=>{placeGuide.open(active,e.currentTarget);syncAutoplay();});
-placeGuide.onClose(syncAutoplay);
-$('#prev').addEventListener('click',()=>go(active-1,true));$('#next').addEventListener('click',()=>go(active+1,true));
-$('#play').addEventListener('click',()=>{userPlayed=true;play=!play;refreshPlay();syncAutoplay();});
-stage.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'){hover=true;syncAutoplay();}});stage.addEventListener('pointerleave',()=>{hover=false;syncAutoplay();});
-stage.addEventListener('focusin',e=>{focus=e.target.id!=='play';syncAutoplay();});stage.addEventListener('focusout',e=>{if(!stage.contains(e.relatedTarget)){focus=false;syncAutoplay();}});
-stage.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();go(active+(e.key==='ArrowRight'?1:-1),true);}});
-document.addEventListener('visibilitychange',syncAutoplay);reduced.addEventListener('change',()=>{if(!userPlayed){play=!reduced.matches;refreshPlay();syncAutoplay();}});
-if('IntersectionObserver' in window){new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;syncAutoplay();},{threshold:.22}).observe(stage);}else{visible=true;}
-go(0);refreshPlay();syncAutoplay();
+DecemberStories.mount(document.querySelector('#destination-stories'),places,placeGuide);
 
 $('#cafes').innerHTML=cafes.map(([name,copy,q,id])=>'<article>'+(id?img(id):'')+'<h3>'+name+'</h3><p>'+copy+'</p><a class="under" target="_blank" rel="noopener noreferrer" href="'+mapLink(q)+'">Find on Maps</a></article>').join('');
 const dayButtons=plan.map(([d,short],i)=>{const b=document.createElement('button');b.innerHTML='<strong>DEC '+d+'</strong><span>'+short+'</span>';b.onclick=()=>selectDay(i);$('#dates').append(b);return b;});
