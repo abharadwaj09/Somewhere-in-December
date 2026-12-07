@@ -15,11 +15,9 @@ const cafes=[
  ['THE SPOT','A White Town option for a meal or an evening stop.','The Spot White Town Puducherry','spot']
 ];
 bindMenu();
-const placeGuide=DecemberDetails.make(places);
-const storyIndex=(name,group)=>'<div><p>'+name+'</p><ul>'+group.map(p=>'<li><a href="'+('#'+DecemberPlaces.storyId(p[0]))+'">'+p[1]+'</a></li>').join('')+'</ul></div>';
-$('#home-story-index').innerHTML=storyIndex('Arunachalam stories',places.slice(0,2))+storyIndex('Pondicherry stories',places.slice(2));
-
-DecemberStories.mount(document.querySelector('#destination-stories'),places,placeGuide);
+DecemberDirectory.mountCards($('#arunachalam-places'),places.slice(0,2));
+DecemberDirectory.mountCards($('#pondicherry-places'),places.slice(2));
+DecemberDirectory.restorePlaceLink();
 
 $('#cafes').innerHTML=cafes.map(([name,copy,q,id])=>'<article>'+(id?img(id):'')+'<h3>'+name+'</h3><p>'+copy+'</p><a class="under" target="_blank" rel="noopener noreferrer" href="'+mapLink(q)+'">Find on Maps</a></article>').join('');
 const dayButtons=plan.map(([d,short],i)=>{const b=document.createElement('button');b.innerHTML='<strong>DEC '+d+'</strong><span>'+short+'</span>';b.onclick=()=>selectDay(i,true);$('#dates').append(b);return b;});
@@ -33,5 +31,4 @@ function renderMap(refreshList=true){const p=places[picked];filterBtns.forEach((
  $('#map-name').textContent=p[1];$('#map-story').href=storyHref(p[0]);$('#map-about').textContent=DecemberDetails.profiles[p[0]].about;$('#map-detail').textContent=p[0]==='river'?'Explore the area; the map is a search, not a confirmed boarding pin.':p[2];$('#directions').href=p[0]==='river'?mapLink(p[5]):directionLink(p[5]);$('#directions').textContent=p[0]==='river'?'Search the area':'Open directions';
  if(mapLoaded){const f=document.createElement('iframe');f.title='Google Maps: '+p[1];f.referrerPolicy='no-referrer-when-downgrade';f.src='https://maps.google.com/maps?q='+encodeURIComponent(p[5])+'&output=embed';$('#embed').replaceChildren(f);}
 }
-$('#map-details').onclick=e=>placeGuide.open(picked,e.currentTarget);
 $('#load-map').onclick=()=>{mapLoaded=!mapLoaded;$('#load-map').textContent=mapLoaded?'Hide map':'Load map';if(!mapLoaded)$('#embed').replaceChildren();renderMap(false);};renderMap();

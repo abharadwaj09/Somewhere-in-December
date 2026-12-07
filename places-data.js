@@ -36,7 +36,6 @@ const mapLink=q=>'https://www.google.com/maps/search/?api=1&query='+encodeURICom
 const directionLink=q=>'https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(q);
 const path=id=>'/img/'+id+'.webp';
 const img=(id,extra='')=>'<img loading="lazy" src="'+path(id)+'" alt="'+images[id][1]+'" '+extra+'>';
-const card=p=>'<article class="place"><div class="motion-frame"><div class="bubble-surface"><button type="button" class="bubble-photo" aria-label="Bounce the '+p[1]+' photo">'+img(p[0],'style="object-position:'+p[7]+'"')+'<span class="tap-label" aria-hidden="true"><svg viewBox="0 0 20 20"><circle cx="8" cy="12" r="4"/><circle cx="14.5" cy="5.5" r="2.5"/></svg>Tap to bounce</span></button><div class="place-body"><p class="eyebrow">'+p[2]+'</p><h3>'+p[1]+'</h3><p>'+p[3]+'</p><p>'+p[4]+'</p>'+(p[0]==='river'?'<p class="photo-note">Photo: Ariyankuppam River, not a verified tour launch point.</p>':'')+'<a class="under" target="_blank" rel="noopener noreferrer" href="'+mapLink(p[5])+'">View on Google Maps</a></div></div></div></article>';
 function bindMenu(){
 const menu=$('.menu');menu.addEventListener('click',()=>{const on=menu.getAttribute('aria-expanded')==='true';menu.setAttribute('aria-expanded',String(!on));menu.setAttribute('aria-label',on?'Open navigation':'Close navigation');$('#nav').classList.toggle('open',!on);});
 $('#nav').addEventListener('click',e=>{if(e.target.closest('a')&&menu.getAttribute('aria-expanded')==='true')menu.click();});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.getAttribute('aria-expanded')==='true'){menu.click();menu.focus();}});
@@ -45,5 +44,5 @@ $('#nav').addEventListener('click',e=>{if(e.target.closest('a')&&menu.getAttribu
 const storySlugs={temple:'arunachaleswarar-temple',hill:'girivalam',white:'white-town',rock:'rock-beach',serenity:'serenity-beach',eden:'eden-beach',paradise:'paradise-beach',river:'mangrove-boat-tour',boats:'chunnambar-boat-house',night:'after-dark'};
 const storyId=id=>storySlugs[id];
 const storyHref=id=>'/'+(['temple','hill'].includes(id)?'arunachalam':'pondicherry')+'/#'+storyId(id);
-return {images,places,img,path,mapLink,directionLink,card,bindMenu,storyId,storyHref};
+return {images,places,img,path,mapLink,directionLink,bindMenu,storyId,storyHref};
 })();

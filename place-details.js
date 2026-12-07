@@ -142,35 +142,5 @@ const profiles={
     ]
   }
 };
- const {path,images,mapLink}=DecemberPlaces;
- const icon=(d)=>'<svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="'+d+'"/></svg>';
- const control=(id,label,shape)=>'<button type="button" class="scene-icon" id="'+id+'" aria-label="'+label+'">'+icon(shape)+'</button>';
- function make(places){
-   const dp=document.createElement('dialog');dp.className='scene-dialog guide-dialog';dp.id='place-dialog';dp.setAttribute('aria-labelledby','place-name');
-   dp.innerHTML='<div class="place-dialog-shell">'+control('place-close','Close place','m6 6 12 12M18 6 6 18')+'<div class="place-pop-content"><div class="place-pop-image"><img id="place-photo" alt=""></div><div class="place-pop-body"><p class="scene-step-loc" id="place-location"></p><h3 id="place-name"></h3><p id="place-about"></p><section class="guide-section" aria-labelledby="guide-see"><h4 id="guide-see">What to see and do</h4><ul id="place-highlights"></ul></section><section class="guide-section" aria-labelledby="guide-plan"><h4 id="guide-plan">Where it fits in our trip</h4><p id="place-plan"></p></section><section class="guide-section" aria-labelledby="guide-know"><h4 id="guide-know">Before you go</h4><p id="place-note"></p></section><div class="guide-links"><a class="pill dark" id="place-map" target="_blank" rel="noopener noreferrer">View on Google Maps</a><a class="under guide-source" id="place-source" target="_blank" rel="noopener noreferrer"></a></div></div></div><div class="place-pop-controls">'+control('place-prev','Previous place','M15 5l-7 7 7 7')+'<span id="place-count" aria-live="polite"></span>'+control('place-next','Next place','M9 5l7 7-7 7')+'</div></div>';
-   document.body.append(dp);
-   const f=(id)=>dp.querySelector('#'+id);
-   let selected=0,opener,photoTransition;
-   const preference=matchMedia('(prefers-reduced-motion: reduce)');
-   function fill(i,animate=false){
-     selected=(i+places.length)%places.length;const p=places[selected],g=profiles[p[0]],ph=f('place-photo');
-     dp.querySelector('.place-pop-content').scrollTop=0;ph.src=path(p[0]);ph.alt=images[p[0]][1];ph.style.objectPosition=p[7];
-     for(const [k,s] of Object.entries({location:p[2],name:p[1],about:g.about,plan:g.plan,note:g.note,count:String(selected+1).padStart(2,'0')+' / '+String(places.length).padStart(2,'0')}))f('place-'+k).textContent=s;
-     const list=f('place-highlights');list.replaceChildren(...g.highlights.map(text=>{const li=document.createElement('li');li.textContent=text;return li;}));
-     f('place-map').href=mapLink(p[5]);f('place-map').textContent=p[0]==='river'?'Search the area on Maps':'View on Google Maps';
-     const source=f('place-source');source.textContent=g.source[0];source.href=g.source[1];
-     if(animate&&!preference.matches&&typeof ph.animate==='function'){
-       photoTransition?.cancel();
-       photoTransition=ph.animate([{opacity:.55,transform:'scale(1.045)'},{opacity:1,transform:'scale(1)'}],{duration:320,easing:'cubic-bezier(.18,1,.3,1)'});
-     }
-   }
-   function open(i,from){ if(!Number.isInteger(i)||i<0||i>=places.length)return; opener=from;fill(i);if(!dp.open)dp.showModal();f('place-close').focus({preventScroll:true}); }
-   f('place-close').onclick=()=>dp.close();
-   f('place-prev').onclick=()=>fill(selected-1,true);f('place-next').onclick=()=>fill(selected+1,true);
-   dp.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();fill(selected+(e.key==='ArrowRight'?1:-1),true);}});
-   dp.addEventListener('click',e=>{if(e.target===dp){const b=dp.getBoundingClientRect();if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)dp.close();}});
-   dp.addEventListener('close',()=>{photoTransition?.cancel();opener?.focus({preventScroll:true});});
-   return {open,isOpen:()=>dp.open,onClose:fn=>dp.addEventListener('close',fn)};
- }
- return {make,profiles};
+ return {profiles};
 })();

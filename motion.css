@@ -1,202 +1,31 @@
-/* A short chapter entrance, and one authored interaction: a photo floats, then settles. */
-.motion-frame{position:relative}
-.bubble-surface{transform-origin:50% 65%}
-.bubble-photo{display:block;position:relative;width:100%;padding:0;border:0;border-radius:5px;overflow:hidden;background:#6f6652;isolation:isolate;text-align:left;color:var(--cream)}
-.bubble-photo img{transform:scale(1);transition:transform 285ms cubic-bezier(.16,1,.3,1)}
-.bubble-photo::after{content:"";position:absolute;inset:0;border-radius:inherit;border:2px solid transparent;pointer-events:none}
-.bubble-photo:active::after,.place[data-bubble-feedback] .bubble-photo::after{border-color:var(--gold);box-shadow:inset 0 0 0 2px #49352e9c}
-.place[data-bubbling]{position:relative;z-index:1}
-.place .tap-label{display:none}
-.place:first-child .tap-label{position:absolute;bottom:10px;right:10px;display:inline-flex;align-items:center;gap:6px;max-width:calc(100% - 20px);padding:5px 9px;border-radius:100px;background:#2f231fe8;color:#fff4e8;font-weight:650;font-size:.78rem;pointer-events:none}
-.tap-label svg{width:15px;height:15px;flex:none;stroke:currentColor;fill:none;stroke-width:1.5}
-::selection{color:#3d2720;background:#ffd27d}
-@media(hover:hover) and (pointer:fine){
- .bubble-photo:hover img{transform:scale(1.028)}
-}
-@media(prefers-reduced-motion:reduce){
- .bubble-photo:hover img{transform:none}
-}
-
-.chapter-portals{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:30px}
-.portal{display:flex;align-items:flex-end;min-height:395px;isolation:isolate;overflow:hidden;border-radius:6px;background:#574433;color:var(--cream);text-decoration:none}
-.portal img,.portal:after{position:absolute;inset:0;width:100%;height:100%;z-index:-2}
-.portal img{transition:transform 370ms cubic-bezier(.16,1,.3,1)}
-.portal:after{content:"";z-index:-1;background:linear-gradient(0deg,#211a14eb,#211a1488 37%,transparent 78%);pointer-events:none}
-.portal>div{padding:clamp(22px,3.5vw,47px);width:100%}
-.portal p{font-size:.81rem;color:var(--peach);font-weight:700;letter-spacing:.115em;margin-bottom:6px}
-.portal h3{font-size:clamp(2.6rem,5.8vw,5.35rem);letter-spacing:-.045em;margin-bottom:6px}
-.portal b{display:block;margin-top:14px;font-size:.9rem;text-decoration:underline;text-underline-offset:4px}
-.portal:active img{transform:scale(1.04)}
-.top nav [aria-current=page]{color:var(--peach);text-decoration:underline;text-underline-offset:5px}
-.chapter-hero{min-height:min(850px,85svh)}
-.chapter-hero.arunachalam .hero-photo{object-position:center 61%}
-.chapter-hero.pondicherry .hero-photo{object-position:center 56%}
-.chapter-hero h1{font-size:clamp(3.25rem,10.6vw,9rem)}
-.detail-chapters{padding-top:10px}
-.chapter-plan{background:#f0d7bf;padding:clamp(50px,8vw,90px) 0}
-.chapter-plan-links{display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin-top:17px}
-.chapter-foot-name{font-style:italic;color:var(--peach);text-decoration:none}
-.chapter-foot-name:hover{text-decoration:underline;text-underline-offset:8px}
-@media(hover:hover) and (pointer:fine){.portal:hover img{transform:scale(1.045)}}
-@media(max-width:740px){.chapter-portals{grid-template-columns:1fr;gap:13px}.portal{min-height:315px}.chapter-hero{min-height:82svh}.detail-chapters{padding-top:0}}
-@media(prefers-reduced-motion:reduce){.portal:hover img,.portal:active img{transform:none}}
-
-/* The photo moves inside its own frame, so captions and controls keep their hit areas. */
-.film-window {
-  position: absolute;
-  inset: 0;
-  z-index: -2;
-  overflow: hidden;
-  isolation: isolate;
-}
-.film-window > img {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  z-index: -1;
-}
+::selection { color: #3d2720; background: #ffd27d; }
 .title-mask { display: block; }
-.reading-progress { display: none; }
+.top nav [aria-current=page] { color: var(--peach); text-decoration: underline; text-underline-offset: 5px; }
+.chapter-hero.arunachalam .hero-photo { object-position: center 61%; }
+.chapter-hero.pondicherry .hero-photo { object-position: center 56%; }
+.chapter-plan { background: #f0d7bf; padding: clamp(35px, 7vw, 82px) 0; }
+.chapter-plan-links { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; margin-top: 17px; }
+.chapter-foot-name { font-style: italic; color: var(--peach); text-decoration: none; }
+.chapter-foot-name:hover { text-decoration: underline; text-underline-offset: 8px; }
 
 @media (prefers-reduced-motion: no-preference) {
-  .motion-on .film-window {
-    clip-path: inset(var(--frame-top, 0%) var(--frame-side, 0%) round var(--frame-radius, 0px));
-  }
-  .motion-on .film-window > img {
-    transform: perspective(1050px) translate3d(0, var(--film-y, 0%), 0)
-      rotateY(var(--film-turn, 0deg)) scale(var(--film-scale, 1));
-  }
-  .motion-on .film-window::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(116deg, #e28153 0%, #ffcfab 29%, transparent 70%);
-    opacity: var(--film-flare, 0);
-    pointer-events: none;
-  }
-  .motion-on :has(> :focus-visible) > .film-window {
-    clip-path: none;
-  }
-  .motion-on .reading-progress {
+  #home .title-mask > span {
     display: block;
-    position: absolute;
-    inset: auto 0 -2px;
-    height: 3px;
-    pointer-events: none;
-    background: linear-gradient(90deg, #dc7b53, #ffd27d);
-    transform: scaleX(var(--read, 0));
-    transform-origin: left;
+    animation: arrive .88s cubic-bezier(.16, 1, .3, 1) backwards;
   }
-
-  .film-intro .hero .film-window::before {
-    content: "";
-    position: absolute;
-    z-index: 1;
-    inset: 0 -16%;
-    background: linear-gradient(113deg, #36251e 0%, #4a2d22 81%, #f69d70 94%, transparent 100%);
-    pointer-events: none;
-    animation: open-frame 1.25s cubic-bezier(.76, 0, .24, 1) both;
-  }
-  .film-intro .hero h1 .title-mask {
-    overflow: clip;
-    padding: 0 .08em .13em;
-    margin: 0 -.08em -.13em;
-    perspective: 850px;
-  }
-  .film-intro .hero h1 .title-mask > span {
-    display: block;
-    transform-origin: center bottom;
-    animation: rise-title 1.02s cubic-bezier(.16, 1, .3, 1) .24s both;
-  }
-  .film-intro .hero h1 .title-mask:nth-child(2) > span { animation-delay: .38s; }
-  .film-intro .hero .eyebrow,
-  .film-intro .hero .tag {
-    animation: drift-in .85s cubic-bezier(.16, 1, .3, 1) both;
-  }
-  .film-intro .hero .eyebrow { animation-delay: .32s; }
-  .film-intro .hero .tag { animation-delay: .65s; }
-  .film-intro .hero .hero-actions,
-  .film-intro .hero .hero-bottom { animation: appear .7s ease-out .6s backwards; }
-
-  .motion-on .film-reveal.is-revealed {
-    animation: drift-in .87s cubic-bezier(.16, 1, .3, 1) backwards;
-  }
-  .motion-on :is(.story-image-text, .night-hero .shell) > .film-reveal.is-revealed {
-    animation-name: rise-title;
-    animation-duration: 1s;
-  }
-  .motion-on .film-reveal.is-revealed:nth-child(2) { animation-delay: .07s; }
-  .motion-on .film-reveal.is-revealed:nth-child(3) { animation-delay: .14s; }
-  .motion-on .film-reveal.is-revealed:nth-child(4) { animation-delay: .21s; }
-
-  .film-intro .hero:has(:focus-visible) :is(.title-mask > span, .hero-actions, .hero-bottom),
-  .motion-on .film-reveal.is-revealed:is(:focus-visible, :has(:focus-visible)) {
-    animation: none;
-  }
-
-  .day[data-day-selected] > img {
-    animation: day-frame .73s cubic-bezier(.16, 1, .3, 1) both;
-  }
-  .day[data-day-selected] > .day-copy {
-    animation: drift-in .67s cubic-bezier(.16, 1, .3, 1) both;
-  }
-
-  .top nav.open {
-    animation: menu-unfold .28s cubic-bezier(.16, 1, .3, 1) both;
-    transform-origin: top;
-  }
+  #home .title-mask:nth-child(2) > span { animation-delay: .12s; }
+  .is-revealed { animation: arrive .55s cubic-bezier(.16, 1, .3, 1) backwards; }
+  .destination-item:nth-child(even).is-revealed { animation-delay: .065s; }
+  .is-revealed:has(:focus-visible) { animation: none; }
+  .day[data-day-selected] > .day-copy { animation: arrive .3s ease-out backwards; }
+  .top nav.open { animation: appear .2s ease-out; }
 }
 
-@media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {
-  .chapter-portals { perspective: 1400px; }
-  .chapter-portals .portal {
-    transition: transform .5s cubic-bezier(.16, 1, .3, 1);
-  }
-  .chapter-portals .portal:first-child:hover {
-    transform: rotateY(5deg) rotateX(2deg) translateY(-6px);
-  }
-  .chapter-portals .portal:nth-child(2):hover {
-    transform: rotateY(-5deg) rotateX(2deg) translateY(-6px);
-  }
-  .chapter-portals .portal:hover img { transform: scale(1.12); }
-}
-
-@keyframes open-frame {
-  from { transform: translateX(-7%); }
-  to { transform: translateX(-110%); }
-}
-@keyframes rise-title {
-  from { opacity: .18; transform: perspective(900px) translate3d(0, .65em, -75px) rotateX(-24deg); }
+@keyframes arrive {
+  from { opacity: .58; transform: translateY(14px); }
   to { opacity: 1; transform: none; }
 }
 @keyframes appear {
-  from { opacity: .45; }
+  from { opacity: .65; }
   to { opacity: 1; }
-}
-@keyframes drift-in {
-  from { opacity: .25; transform: translate3d(0, 30px, 0); }
-  to { opacity: 1; transform: none; }
-}
-@keyframes day-frame {
-  from { clip-path: inset(0 14% 0 14% round 16px); transform: scale(1.06); opacity: .55; }
-  to { clip-path: inset(0); transform: none; opacity: 1; }
-}
-@keyframes menu-unfold {
-  from { opacity: .5; transform: translateY(-10px) scaleY(.9); }
-  to { opacity: 1; transform: none; }
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  @view-transition { navigation: auto; }
-
-  ::view-transition-old(root) { animation: page-out .28s ease-out both; }
-  ::view-transition-new(root) { animation: page-in .65s cubic-bezier(.22, 1, .36, 1) both; }
-}
-@keyframes page-out {
-  to { opacity: .3; transform: scale(1.025); }
-}
-@keyframes page-in {
-  from { opacity: .3; transform: scale(.985) translateY(16px); }
-  to { opacity: 1; transform: none; }
 }
