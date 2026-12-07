@@ -41,8 +41,8 @@ const menu=$('.menu');menu.addEventListener('click',()=>{const on=menu.getAttrib
 $('#nav').addEventListener('click',e=>{if(e.target.closest('a')&&menu.getAttribute('aria-expanded')==='true')menu.click();});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.getAttribute('aria-expanded')==='true'){menu.click();menu.focus();}});
 
 }
-const storySlugs={temple:'arunachaleswarar-temple',hill:'girivalam',white:'white-town',rock:'rock-beach',serenity:'serenity-beach',eden:'eden-beach',paradise:'paradise-beach',river:'mangrove-boat-tour',boats:'chunnambar-boat-house',night:'after-dark'};
-const storyId=id=>storySlugs[id];
-const storyHref=id=>'/'+(['temple','hill'].includes(id)?'arunachalam':'pondicherry')+'/#'+storyId(id);
-return {images,places,img,path,mapLink,directionLink,bindMenu,storyId,storyHref};
+const placeSlugs={temple:'arunachaleswarar-temple',hill:'girivalam',white:'white-town',rock:'rock-beach',serenity:'serenity-beach',eden:'eden-beach',paradise:'paradise-beach',river:'mangrove-boat-tour',boats:'chunnambar-boat-house',night:'after-dark'};
+const placeSlug=id=>placeSlugs[id];
+const placeHref=id=>'/place/?stop='+placeSlug(id);
+return {images,places,img,path,mapLink,directionLink,bindMenu,placeSlug,placeHref};
 })();

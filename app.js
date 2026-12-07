@@ -1,6 +1,6 @@
 'use strict';
 const $=s=>document.querySelector(s);
-const {places,img,mapLink,directionLink,bindMenu,storyHref}=DecemberPlaces;
+const {places,img,mapLink,directionLink,bindMenu,placeHref}=DecemberPlaces;
 const plan=[
  ['10','Departure','Hyderabad to Arunachalam','hyderabad',['Start our journey from Hyderabad.','Keep the first night for travel.']],
  ['11','Arunachalam','Temple and hill','temple',['Visit Arunachaleswarar Temple for darshan.','Walk the approximately 14 km Girivalam together.']],
@@ -28,7 +28,7 @@ const filterBtns=groups.map(g=>{const b=document.createElement('button');b.textC
 function renderMap(refreshList=true){const p=places[picked];filterBtns.forEach((b,i)=>b.setAttribute('aria-pressed',String(groups[i]===filter)));
  if(refreshList){$('#map-list').replaceChildren();places.forEach((v,i)=>{if(filter!==groups[0]&&filter!==v[6])return;const b=document.createElement('button');b.dataset.place=i;b.textContent=v[1];b.onclick=()=>{picked=i;renderMap(false);};$('#map-list').append(b);});}
  $('#map-list').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.place)===picked)));
- $('#map-name').textContent=p[1];$('#map-story').href=storyHref(p[0]);$('#map-about').textContent=DecemberDetails.profiles[p[0]].about;$('#map-detail').textContent=p[0]==='river'?'Explore the area; the map is a search, not a confirmed boarding pin.':p[2];$('#directions').href=p[0]==='river'?mapLink(p[5]):directionLink(p[5]);$('#directions').textContent=p[0]==='river'?'Search the area':'Open directions';
+ $('#map-name').textContent=p[1];$('#map-guide').href=placeHref(p[0]);$('#map-about').textContent=DecemberDetails.profiles[p[0]].about;$('#map-detail').textContent=p[0]==='river'?'Explore the area; the map is a search, not a confirmed boarding pin.':p[2];$('#directions').href=p[0]==='river'?mapLink(p[5]):directionLink(p[5]);$('#directions').textContent=p[0]==='river'?'Search the area':'Open directions';
  if(mapLoaded){const f=document.createElement('iframe');f.title='Google Maps: '+p[1];f.referrerPolicy='no-referrer-when-downgrade';f.src='https://maps.google.com/maps?q='+encodeURIComponent(p[5])+'&output=embed';$('#embed').replaceChildren(f);}
 }
 $('#load-map').onclick=()=>{mapLoaded=!mapLoaded;$('#load-map').textContent=mapLoaded?'Hide map':'Load map';if(!mapLoaded)$('#embed').replaceChildren();renderMap(false);};renderMap();

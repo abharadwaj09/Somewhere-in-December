@@ -4,7 +4,7 @@
   if (!('IntersectionObserver' in window)) return;
   const motionPreference = matchMedia('(prefers-reduced-motion: reduce)');
   const elements = document.querySelectorAll(
-    '.directory-heading, .region-header, .destination-item, .destination-guide, .intro-top, .map-section > h2'
+    '.directory-heading, .region-header, .destination-item, .roadmap-day, .intro-top, .map-section > h2'
   );
   let observer;
 

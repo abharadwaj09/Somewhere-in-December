@@ -56,7 +56,7 @@
   padding: clamp(15px, 2vw, 24px);
 }
 .destination-copy .eyebrow { font-size: .72rem; letter-spacing: .075em; line-height: 1.45; }
-.destination-copy h4 { font: 500 clamp(1.28rem, 2.2vw, 1.9rem)/1.15 var(--serif); margin: 0 0 9px; overflow-wrap: anywhere; }
+.destination-copy :is(h3, h4) { font: 500 clamp(1.28rem, 2.2vw, 1.9rem)/1.15 var(--serif); margin: 0 0 9px; overflow-wrap: anywhere; }
 .destination-copy > p:not(.eyebrow) { color: var(--muted); line-height: 1.55; font-size: .93rem; }
 .card-link {
   display: block;
@@ -77,29 +77,16 @@
 .destination-page .intro { padding-bottom: 0; }
 
 .place-guides-head { margin-bottom: 20px; }
-.guide-index ul {
+/* Each place page carries a single guide. */
+.place-page { padding-block: clamp(94px, 11vw, 130px) 62px; }
+.place-page-links {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
-  list-style: none;
-  margin: 0 0 22px;
-  padding: 0;
+  gap: 10px 24px;
+  margin-bottom: 18px;
 }
-.guide-index a {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  color: var(--ink);
-  background: #fffbf5;
-  border: 1px solid #d7b49a;
-  border-radius: 6px;
-  padding: 7px 13px;
-  font-size: .9rem;
-  text-decoration: none;
-}
-.guide-index a:hover { background: #f8dec8; }
+.individual-place-page .footer { padding-block: 26px; }
 
-.guide-list { display: grid; gap: clamp(19px, 4vw, 46px); }
 .destination-guide {
   overflow: hidden;
   background: #fffbf5;
@@ -107,19 +94,18 @@
   border-radius: 14px;
   scroll-margin-top: 14px;
 }
-.destination-guide:target { border-color: #9b5f43; }
 .guide-head, .guide-body { display: grid; grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr); }
 .guide-picture { min-height: 260px; position: relative; }
 .guide-picture img { position: absolute; inset: 0; }
 .guide-summary, .guide-body { padding: clamp(18px, 3.6vw, 43px); }
-.guide-summary h3 { font-size: clamp(2rem, 4vw, 3.4rem); letter-spacing: -.04em; overflow-wrap: anywhere; margin: 0 0 11px; }
+.guide-summary h1 { font-size: clamp(2rem, 4vw, 3.65rem); color: var(--ink); letter-spacing: -.04em; overflow-wrap: anywhere; margin: 0 0 11px; }
 .guide-summary .pill { margin-top: 15px; }
 .guide-body { gap: 24px clamp(28px, 6vw, 80px); border-top: 1px solid #ead4c3; }
-.guide-body h4 { font: 500 clamp(1.3rem, 2.3vw, 1.9rem)/1.22 var(--serif); margin: 0 0 8px; }
+.guide-body h2 { font: 500 clamp(1.3rem, 2.3vw, 1.9rem)/1.22 var(--serif); margin: 0 0 8px; }
 .guide-body ul { margin: 0; padding-left: 1.25em; }
 .guide-body li + li { margin-top: 6px; }
 .guide-notes { color: #674c3d; }
-.guide-notes h4:not(:first-child) { margin-top: 15px; }
+.guide-notes h2:not(:first-child) { margin-top: 15px; }
 .guide-notes > a { display: inline-block; margin-top: 12px; font-size: .88rem; }
 .credits-page .shell { padding-top: 110px; padding-bottom: 66px; }
 .credits-page ol { padding-left: 22px; }
@@ -143,4 +129,37 @@
   .destination-picture img { transition: transform .45s ease-out; }
   .destination-card:hover { transform: translateY(-4px); box-shadow: 0 12px 28px #49352e22; }
   .destination-card:hover img { transform: scale(1.05); }
+}
+
+.roadmap {
+  padding-block: clamp(47px, 7vw, 92px);
+  background: #fff8ee;
+}
+.roadmap > .shell > .eyebrow,
+.roadmap-day .eyebrow { color: #8a4a30; }
+.roadmap .lede { max-width: 68ch; }
+.roadmap-days { display: grid; gap: 14px; margin-top: 25px; }
+.roadmap-day {
+  display: grid;
+  grid-template-columns: minmax(0, .74fr) minmax(0, 1.26fr);
+  gap: 12px clamp(25px, 5vw, 74px);
+  padding: clamp(18px, 3vw, 35px);
+  border: 1px solid #dec2ad;
+  border-radius: 12px;
+  background: #fffcf6;
+}
+.roadmap-day h3 { font-size: clamp(1.64rem, 3vw, 2.6rem); letter-spacing: -.035em; }
+.roadmap-day ol { margin: 0; padding-inline-start: 2.1em; }
+.roadmap-day li { padding: 10px 0 10px 6px; }
+.roadmap-day li:first-child { padding-top: 0; }
+.roadmap-day li + li { border-top: 1px solid #e8d4c3; }
+.roadmap-day li::marker { color: #9a5032; font-weight: 750; font-variant-numeric: tabular-nums; }
+.roadmap-day li a { font-weight: 700; text-underline-offset: .2em; }
+.roadmap-day li a:hover { color: #8a4a30; }
+.roadmap-day li p { margin-top: 3px; color: #674c3d; line-height: 1.5; }
+.roadmap-note { max-width: 83ch; margin-top: 18px; padding: 14px 17px; border-left: 3px solid #bd774b; background: #f9e5d4; }
+@media (max-width: 700px) {
+  .roadmap-day { grid-template-columns: minmax(0, 1fr); }
+  .roadmap-day ol { padding-inline-start: 1.65em; }
+  .roadmap-day header { margin-bottom: 3px; }
 }
