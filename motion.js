@@ -1,63 +1,118 @@
 'use strict';
-/** No scroll listeners or continuous physics. One reveal per frame and a bounded, cancelable tap. */
-(()=>{
- const preference=matchMedia('(prefers-reduced-motion: reduce)');
- const canAnimate=typeof Element.prototype.animate==='function';
- const settling='cubic-bezier(.16,1,.3,1)';
- const shifts=[
-  {selector:'.intro-top',lift:20,opacity:.35,duration:620,threshold:.24},
-  {selector:'.chapter-heading',lift:14,opacity:.38,duration:480,threshold:.65},
-  {selector:'.motion-frame',lift:18,opacity:.44,duration:560,threshold:.26},
-  {selector:'.itinerary-section .dates, .night-hero .shell, .map-layout',lift:16,opacity:.48,duration:530,threshold:.22},
-  {selector:'.gallery-section .gallery button',lift:13,opacity:.53,duration:490,threshold:.32}
- ];
- const active=new Set(), feedback=new WeakMap(), ripples=new WeakMap(), observers=[];
- function play(el,frames,options,finished){
-   const a=el.animate(frames,options);active.add(a);
-   const done=()=>{active.delete(a);if(finished)finished(a);};
-   a.addEventListener('finish',done,{once:true});a.addEventListener('cancel',done,{once:true});
-   return a;
- }
- function setupReveal(){
-   if(preference.matches||!canAnimate||!('IntersectionObserver' in window))return;
-   shifts.forEach(rule=>{
-     const entries=[...document.querySelectorAll(rule.selector)].filter(el=>!el.hasAttribute('data-revealed'));
-     if(!entries.length)return;
-     const o=new IntersectionObserver((seen)=>{
-       seen.filter(e=>e.isIntersecting&&e.intersectionRatio>=rule.threshold).forEach((e,i)=>{
-         const el=e.target;o.unobserve(el);el.setAttribute('data-revealed','');
-         if(preference.matches||el.getBoundingClientRect().top<80)return;
-         play(el,[{opacity:rule.opacity,transform:'translateY('+rule.lift+'px)'},{opacity:1,transform:'translateY(0)'}],{duration:rule.duration,easing:settling,delay:Math.min(i*34,96),fill:'backwards'});
-       });
-     },{threshold:rule.threshold});
-     entries.forEach(el=>o.observe(el));observers.push(o);
-   });
- }
- function stopReveal(){observers.splice(0).forEach(o=>o.disconnect());[...active].forEach(a=>a.cancel());}
- setupReveal();preference.addEventListener('change',()=>{if(preference.matches)stopReveal();else setupReveal();});
- const chapters=document.querySelector('#chapters');
- if(!chapters)return;
- chapters.addEventListener('click',event=>{
-   const el=event.target;
-   if(!(el instanceof Element)||el.closest('a'))return;
-   const card=el.closest('.place');
-   if(!card)return;
-   card.dataset.bubbleFeedback='';
-   clearTimeout(feedback.get(card));feedback.set(card,setTimeout(()=>delete card.dataset.bubbleFeedback,430));
-   if(preference.matches||!canAnimate)return;
-   const surface=card.querySelector('.bubble-surface'), rect=card.getBoundingClientRect();
-   const rel=event.detail>0&&rect.width>0?Math.max(-1,Math.min(1,(event.clientX-rect.left-rect.width/2)/(rect.width/2))):0;
-   const roll=rel*2.15, drift=rel*3.5;
-   ripples.get(card)?.cancel();
-   card.dataset.bubbling='';
-   const a=play(surface,[
-      {offset:0,transform:'translate3d(0,0,0) scale(1,1)',easing:'cubic-bezier(.45,0,.7,.46)'},
-      {offset:.14,transform:'translate3d(0,2px,0) scale(1.022,.971)',easing:settling},
-      {offset:.48,transform:'translate3d('+drift+'px,-15px,0) rotate('+roll+'deg) scale(.989,1.032)',easing:'cubic-bezier(.42,0,.58,1)'},
-      {offset:.75,transform:'translate3d(0,2px,0) rotate('+(-roll*.35)+'deg) scale(1.014,.99)',easing:settling},
-      {offset:.9,transform:'translate3d(0,-2px,0) scale(1,1.004)',easing:settling},
-      {offset:1,transform:'translate3d(0,0,0) scale(1,1)'}
-   ],{duration:565,fill:'none'},finished=>{if(ripples.get(card)===finished){ripples.delete(card);delete card.dataset.bubbling;}});
-   ripples.set(card,a);
- });
+
+(() => {
+  if (!('IntersectionObserver' in window) || typeof matchMedia !== 'function') return;
+
+  const preference = matchMedia('(prefers-reduced-motion: reduce)');
+  const compact = matchMedia('(max-width: 740px)');
+  const root = document.documentElement;
+  const stageSelector = '.hero, .story-image, .night-hero';
+  const stages = new Map();
+  const visible = new Set();
+  let frame = null;
+  let watchStages;
+  let watchReveals;
+
+  for (const [index, stage] of [...document.querySelectorAll(stageSelector)].entries()) {
+    const image = stage.querySelector(':scope > img');
+    if (!image) continue;
+    const windowLayer = document.createElement('div');
+    windowLayer.className = 'film-window';
+    image.before(windowLayer);
+    windowLayer.append(image);
+    const isHero = stage.matches('.hero');
+    stages.set(stage, {windowLayer, isHero, direction: index % 2 === 0 ? -1 : 1});
+  }
+
+  const progress = document.createElement('span');
+  progress.className = 'reading-progress';
+  progress.setAttribute('aria-hidden', 'true');
+  document.querySelector('.top')?.append(progress);
+
+  const revealGroups = [
+    '.intro-top > *, .chapter-portals > *, .story-grid > *',
+    '.chapters > h2, .place-stories-head > h2, .itinerary-section h2, .map-section h2, .footer h2',
+    '.story-image-text > *, .night-hero .shell > *',
+    '.night-walk > *, .cafes > *, .itinerary-section .dates, .map-layout'
+  ];
+  for (const selector of revealGroups) {
+    for (const element of document.querySelectorAll(selector)) {
+      element.classList.add('film-reveal');
+    }
+  }
+
+  const clamp = value => Math.max(0, Math.min(1, value));
+  const ease = t => t * t * (3 - 2 * t);
+  const percent = value => value.toFixed(2) + '%';
+
+  function draw() {
+    frame = null;
+    const height = innerHeight;
+    const total = root.scrollHeight - height;
+    const position = scrollY;
+    const pace = compact.matches ? .58 : 1;
+    // Measure only nearby photos and finish all layout reads before changing styles.
+    const measurements = Array.from(visible, stage => [stages.get(stage), stage.getBoundingClientRect()]);
+    progress.style.setProperty('--read', total > 0 ? clamp(position / total) : 0);
+    for (const [{windowLayer, isHero, direction}, {top, height: stageHeight}] of measurements) {
+      const travel = clamp((height - top) / (height + stageHeight));
+      const entry = isHero ? 1 : ease(clamp((height - top) / (height * .72)));
+      const shift = isHero ? clamp(-top / stageHeight) : travel;
+      const turn = (1 - entry) * direction * pace;
+
+      windowLayer.style.setProperty('--frame-top', percent((1 - entry) * 11 * pace));
+      windowLayer.style.setProperty('--frame-side', percent((1 - entry) * 22 * pace));
+      windowLayer.style.setProperty('--frame-radius', (1 - entry) * 34 * pace + 'px');
+      windowLayer.style.setProperty('--film-y', percent(isHero ? shift * 8 * pace : (shift - .5) * 14 * pace));
+      windowLayer.style.setProperty('--film-scale', isHero ? 1.04 + shift * .23 * pace : 1.15 + (1 - entry) * .24 * pace);
+      windowLayer.style.setProperty('--film-turn', turn * 11 + 'deg');
+      windowLayer.style.setProperty('--film-flare', Math.sin(entry * Math.PI) * .42);
+    }
+  }
+
+  function schedule() {
+    if (frame === null) frame = requestAnimationFrame(draw);
+  }
+
+  function start() {
+    root.classList.add('motion-on');
+    watchStages = new IntersectionObserver(entries => {
+      for (const {target, isIntersecting} of entries) {
+        if (isIntersecting) visible.add(target);
+        else visible.delete(target);
+      }
+      schedule();
+    }, {rootMargin: '100px 0px'});
+    stages.forEach((_, stage) => watchStages.observe(stage));
+
+    watchReveals = new IntersectionObserver(entries => {
+      for (const {target, isIntersecting} of entries) {
+        if (!isIntersecting) continue;
+        watchReveals.unobserve(target);
+        if (target.getBoundingClientRect().top > 110) target.classList.add('is-revealed');
+      }
+    }, {threshold: .14});
+    document.querySelectorAll('.film-reveal:not(.is-revealed)').forEach(el => watchReveals.observe(el));
+
+    addEventListener('scroll', schedule, {passive: true});
+    addEventListener('resize', schedule, {passive: true});
+    schedule();
+  }
+
+  function stop() {
+    root.classList.remove('motion-on', 'film-intro');
+    watchStages?.disconnect();
+    watchReveals?.disconnect();
+    visible.clear();
+    removeEventListener('scroll', schedule);
+    removeEventListener('resize', schedule);
+    if (frame !== null) cancelAnimationFrame(frame);
+    frame = null;
+  }
+
+  if (!preference.matches) {
+    start();
+    if (!location.hash && scrollY < 80) root.classList.add('film-intro');
+  }
+  preference.addEventListener('change', () => preference.matches ? stop() : start());
 })();

@@ -20,7 +20,6 @@ const DecemberStories=(()=>{
    const shell='<div class="story-nav"><div class="shell story-nav-inner"><label for="story-jump">Jump to a place</label><select id="story-jump">'+local.map((p,i)=>'<option value="'+i+'">'+p[1]+'</option>').join('')+'</select><span id="story-progress" aria-hidden="true"></span><button id="story-prev" class="scene-icon" type="button" aria-label="Previous place story">'+arrow('M15 5l-7 7 7 7')+'</button><button id="story-next" class="scene-icon" type="button" aria-label="Next place story">'+arrow('M9 5l7 7-7 7')+'</button></div></div>';
    host.innerHTML=shell+local.map(photo).join('');
    const $=s=>host.querySelector(s), sections=[...host.querySelectorAll('.place-story')], select=$('#story-jump'), bar=$('.story-nav'), previous=$('#story-prev'), next=$('#story-next'), meter=$('#story-progress');
-   const motion=matchMedia('(prefers-reduced-motion: reduce)');
    let active=-1,queued=false,jumping=false;
    function selectStory(i){if(i===active)return;active=i;select.value=String(i);meter.textContent=String(i+1).padStart(2,'0')+' / '+String(sections.length).padStart(2,'0');previous.disabled=i===0;next.disabled=i===sections.length-1;bar.dataset.storyIndex=String(i);}
    function tick(){queued=false;if(details.isOpen()||jumping)return;let i=0;const line=Math.max(bar.getBoundingClientRect().bottom+40,innerHeight*.38);for(let j=0;j<sections.length;j++){if(sections[j].getBoundingClientRect().top<=line)i=j;else break;}selectStory(i);}
@@ -33,10 +32,6 @@ const DecemberStories=(()=>{
    addEventListener('hashchange',initialHash);
    if(document.readyState==='complete')requestAnimationFrame(initialHash);else addEventListener('load',initialHash,{once:true});
    selectStory(0);
-   if('IntersectionObserver' in window){
-     const observer=new IntersectionObserver(entries=>{entries.forEach(e=>{if(!e.isIntersecting)return;observer.unobserve(e.target);if(!motion.matches)e.target.classList.add('arrived');});},{threshold:.23});
-     host.querySelectorAll('.story-image,.story-grid').forEach(x=>observer.observe(x));
-   }
  }
  return {mount};
 })();

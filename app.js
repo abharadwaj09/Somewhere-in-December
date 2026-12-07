@@ -22,8 +22,8 @@ $('#home-story-index').innerHTML=storyIndex('Arunachalam stories',places.slice(0
 DecemberStories.mount(document.querySelector('#destination-stories'),places,placeGuide);
 
 $('#cafes').innerHTML=cafes.map(([name,copy,q,id])=>'<article>'+(id?img(id):'')+'<h3>'+name+'</h3><p>'+copy+'</p><a class="under" target="_blank" rel="noopener noreferrer" href="'+mapLink(q)+'">Find on Maps</a></article>').join('');
-const dayButtons=plan.map(([d,short],i)=>{const b=document.createElement('button');b.innerHTML='<strong>DEC '+d+'</strong><span>'+short+'</span>';b.onclick=()=>selectDay(i);$('#dates').append(b);return b;});
-function selectDay(i){const [d,,title,id,lines]=plan[i];dayButtons.forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));$('#day').innerHTML='<div class="day-copy"><p class="eyebrow">DECEMBER '+d+'</p><h3>'+title+'</h3><ul>'+lines.map(l=>'<li>'+l+'</li>').join('')+'</ul></div>'+img(id);}
+const dayButtons=plan.map(([d,short],i)=>{const b=document.createElement('button');b.innerHTML='<strong>DEC '+d+'</strong><span>'+short+'</span>';b.onclick=()=>selectDay(i,true);$('#dates').append(b);return b;});
+function selectDay(i,animate=false){const [d,,title,id,lines]=plan[i];$('#day').toggleAttribute('data-day-selected',animate);dayButtons.forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));$('#day').innerHTML='<div class="day-copy"><p class="eyebrow">DECEMBER '+d+'</p><h3>'+title+'</h3><ul>'+lines.map(l=>'<li>'+l+'</li>').join('')+'</ul></div>'+img(id);}
 selectDay(0);
 const groups=['All stops','Arunachalam','White Town','North-side beaches','South-side & boating'];let filter=groups[0],picked=0,mapLoaded=false;
 const filterBtns=groups.map(g=>{const b=document.createElement('button');b.textContent=g;b.onclick=()=>{filter=g;if(g!==groups[0]&&places[picked][6]!==g)picked=places.findIndex(p=>p[6]===g);renderMap(true);};$('#map-filters').append(b);return b;});
