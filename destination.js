@@ -75,7 +75,9 @@ if (regionDirectory) {
     location.replace(placeHref(legacyStop[0]));
   } else {
     bindMenu();
-    DecemberDirectory.mountCards(regionDirectory,local,'h3');
+    const extras = document.querySelector('#region-extra-places');
+    DecemberDirectory.mountCards(regionDirectory,local.filter(place => place[6] !== 'Extra places'),'h3');
+    if (extras) DecemberDirectory.mountCards(extras,local.filter(place => place[6] === 'Extra places'),'h3');
   }
 }
 

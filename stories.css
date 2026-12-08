@@ -163,3 +163,108 @@
   .roadmap-day ol { padding-inline-start: 1.65em; }
   .roadmap-day header { margin-bottom: 3px; }
 }
+
+.pondy-plan {
+  padding-block: clamp(38px, 7vw, 92px);
+  background: #fff8ee;
+  border-bottom: 1px solid #ead4c3;
+}
+.pondy-plan .eyebrow { color: #8a4a30; }
+.pondy-plan-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 20px;
+  margin: 12px 0 25px;
+}
+.pondy-plan-nav a { display: inline-flex; align-items: center; min-height: 42px; }
+.pondy-days {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(12px, 2.4vw, 29px);
+  align-items: start;
+}
+.pondy-day {
+  background: #fffcf6;
+  border: 1px solid #dec2ad;
+  border-radius: 12px;
+  overflow: hidden;
+  scroll-margin-top: 12px;
+}
+.pondy-day-header { padding: clamp(14px, 2.5vw, 26px); }
+.pondy-day-header h3, .pondy-budget h3 { font-size: clamp(1.65rem, 3vw, 2.5rem); letter-spacing: -.035em; }
+.pondy-stops {
+  display: flex;
+  gap: 7px;
+  padding: 0 clamp(10px, 1.5vw, 21px) 14px;
+}
+.pondy-stops a {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  border-radius: 6px;
+  overflow: hidden;
+  background: #f4e2d1;
+  color: var(--ink);
+  text-decoration: none;
+}
+.pondy-stops img { width: 100%; height: clamp(72px, 10vw, 145px); }
+.pondy-stops span { padding: 8px; font-size: .8rem; font-weight: 650; line-height: 1.35; }
+.pondy-stops a:hover span { text-decoration: underline; }
+.pondy-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: .92rem;
+  line-height: 1.45;
+}
+.pondy-table th, .pondy-table td {
+  padding: 9px clamp(8px, 1.5vw, 19px);
+  border-top: 1px solid #ecdbcd;
+  text-align: left;
+  vertical-align: top;
+}
+.pondy-table thead th { background: #f3dfcd; }
+.pondy-day tbody th {
+  width: 36%;
+  color: #75452d;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.pondy-day-note {
+  padding: 13px clamp(14px, 2.5vw, 22px);
+  border-top: 1px solid #ecdbcd;
+  background: #fcf0e4;
+}
+.pondy-budget {
+  display: grid;
+  grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr);
+  overflow: hidden;
+  margin-top: clamp(20px, 4vw, 42px);
+  border: 1px solid #dec2ad;
+  border-radius: 12px;
+  background: #fffcf6;
+  scroll-margin-top: 12px;
+}
+.pondy-budget-summary { padding: clamp(15px, 3vw, 34px); background: #f8e7d7; }
+.budget-amount { font: 500 clamp(1.8rem, 4vw, 3.25rem)/1.15 var(--serif); margin-top: 10px; }
+.budget-facts { display: flex; gap: 10px 22px; flex-wrap: wrap; margin: 14px 0; }
+.budget-facts dt { color: #75452d; font-size: .85rem; }
+.budget-facts dd { margin: 0; font-weight: 700; }
+.budget-table tfoot { background: #f3dfcd; font-weight: 750; }
+.budget-table thead th { border-top: 0; }
+.pondy-plan-note { margin: 15px 0 10px; }
+.pondy-extras { padding-bottom: clamp(35px, 6vw, 78px); }
+.pondy-extras h2, .extra-places-title {
+  font: 500 clamp(1.45rem, 3vw, 2.35rem)/1.2 var(--serif);
+  margin-bottom: 14px;
+}
+.extra-places-title { margin-top: 24px; }
+.day-schedule-link { display: inline-block; margin-top: 12px; }
+
+@media (max-width: 850px) {
+  .pondy-days, .pondy-budget { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 480px) {
+  .pondy-table { font-size: .85rem; }
+  .pondy-stops span { padding: 6px; font-size: .74rem; }
+}

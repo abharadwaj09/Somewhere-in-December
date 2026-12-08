@@ -15,20 +15,18 @@
       date:'Dec 12',
       title:'White Town and the seafront',
       stops:[
-        ['white','Check in nearby, then explore the heritage streets on foot.'],
-        ['rock','Walk the rocky promenade in the late afternoon.'],
-        ['night','Finish with dinner, cafés, or snacks around Mission and Nehru streets.']
+        ['white','4:30–5:15 PM · Explore the heritage streets and take photos after check-in and scooter pickup.'],
+        ['rock','5:15–7:00 PM · Walk the promenade and stay for sunset and twilight.'],
+        ['night','7:00–10:30 PM · Café hopping, dinner and nightlife.']
       ]
     },
     {
       date:'Dec 13',
       title:'Beaches and backwaters',
       stops:[
-        ['serenity','Start early at this north-side beach, then head south.'],
-        ['river','Take the local Ariyankuppam mangrove tour if the operator confirms a suitable slot.'],
-        ['eden','Make a short beach stop in Chinna Veerampattinam if time allows.'],
-        ['boats','Go to the boat house for the Paradise Beach ferry. Check the last return before boarding.'],
-        ['paradise','Visit by ferry, then return to the boat house in time for the Hyderabad departure.']
+        ['serenity','6:00–7:30 AM · Watch the sunrise at Serenity Beach.'],
+        ['river','10:00–11:30 AM · Take the local mangrove boat tour around Ariyankuppam.'],
+        ['eden','1:00–4:00 PM · Spend the afternoon at Eden Beach before returning to the city.']
       ]
     }
   ];
