@@ -36,7 +36,7 @@ const profiles={
       "Look for verandahs, carved balconies and colourful doors.",
       "Stop for coffee or a bakery snack, then walk toward the Promenade."
     ],
-    "plan": "Dec 12 · 4:30–5:15 PM, after hotel check-in and scooter pickup.",
+    "plan": "Dec 12 · Explore on foot after check-in, before heading to Rock Beach.",
     "note": "This is a lived-in neighbourhood. Ask before photographing people or entering private courtyards.",
     "source": [
       "Incredible India: French Quarter",
@@ -47,10 +47,10 @@ const profiles={
     "about": "Rock Beach and Promenade Beach refer to Pondicherry’s central rock-lined waterfront. The draw is a walk beside the Bay of Bengal, not a sandy beach day.",
     "highlights": [
       "Walk the seafront along Goubert Avenue.",
-      "Look out over the Bay of Bengal from the promenade.",
+      "Take photos of the evening light from the promenade.",
       "Watch the waves from the promenade and return after dark for the waterfront lights."
     ],
-    "plan": "Dec 12 · 5:15–7:00 PM. Approximate sunset is 5:46 PM. Watch the twilight from the promenade.",
+    "plan": "Dec 12 · Watch the sunset colours and twilight after exploring White Town. The sun sets inland.",
     "note": "Stay on the walkway rather than climbing onto wet rocks. This is a viewing and walking stop, not a swimming plan.",
     "source": [
       "Incredible India: sites and seafront",
@@ -64,7 +64,7 @@ const profiles={
       "Watch the boats from a respectful distance while people are working.",
       "If surfing interests the group, ask a local school about a supervised lesson and conditions."
     ],
-    "plan": "Dec 13 · Reach Serenity Beach at 5:45 AM and stay from 6:00 to 7:30 AM. Approximate sunrise is 6:23 AM.",
+    "plan": "Dec 13 · Start the day with sunrise at Serenity Beach.",
     "note": "Treat surf and swimming conditions as day-specific. Follow posted advice and give fishing crews room.",
     "source": [
       "Incredible India: Exploring Puducherry",
@@ -76,9 +76,9 @@ const profiles={
     "highlights": [
       "Take a shoreline walk and set aside time for group photos.",
       "Pair it geographically with the other south-side stops instead of doubling back from White Town.",
-      "Bring time for a slower walk along the sand."
+      "Make this the simpler beach option if you don’t want to commit to a ferry."
     ],
-    "plan": "Dec 13 · 1:00–4:00 PM, after lunch and mangrove boating.",
+    "plan": "Dec 13 · Visit Eden Beach after the mangrove boat tour.",
     "note": "Check posted access and water-safety notices on arrival. Don’t count on a swim in the itinerary.",
     "source": [
       "Puducherry coastal management report",
@@ -106,7 +106,7 @@ const profiles={
       "Look for exposed roots and changes in the waterway as the boat moves from open river to narrower channels.",
       "Get the operator’s exact boarding pin, not just an area search result."
     ],
-    "plan": "Dec 13 · 10:00–11:30 AM for mangrove boating. Confirm the slot and boarding point with the operator.",
+    "plan": "Dec 13 · Take the local mangrove boat tour after Serenity Beach. Confirm the slot and boarding point with the operator.",
     "note": "Confirm boarding, route, duration, fare, conditions and life jackets with the operator. The photo shows the wider Ariyankuppam River, not the confirmed launch.",
     "source": [
       "Puducherry coastal zone plan",
@@ -120,7 +120,7 @@ const profiles={
       "Check the outbound and return departures before buying a ticket.",
       "Enjoy the backwater views during the crossing if the ferry fits the day."
     ],
-    "plan": "An extra place for another visit. Allow time for the queue and return crossing if you pair it with Paradise Beach.",
+    "plan": "An extra place for another Pondicherry visit. You can pair it with Paradise Beach.",
     "note": "Check operating hours and fares through the Puducherry Tourism boat portal or at the counter. Weather and availability can affect service.",
     "source": [
       "Puducherry Tourism: boat booking portal",
@@ -134,7 +134,7 @@ const profiles={
       "Pick a White Town café, bakery or restaurant for a sit-down break.",
       "Return to the lit Promenade if the group wants a quiet walk by the sea."
     ],
-    "plan": "Dec 12 · Café hopping and dinner from 7:00 to 8:30 PM, nightlife until 10:30 PM, then return to the hotel by 11:00 PM.",
+    "plan": "Dec 12 · Explore the cafés and nightlife after Rock Beach.",
     "note": "The café list is a shortlist, not a reservation. Check hours and how you’ll get back before choosing.",
     "source": [
       "Incredible India: food, shopping and the Promenade",

@@ -4,8 +4,8 @@ const {places,img,mapLink,directionLink,bindMenu,placeHref}=DecemberPlaces;
 const plan=[
  ['10','Departure','Hyderabad to Arunachalam','hyderabad',['Start our journey from Hyderabad.','Keep the first night for travel.']],
  ['11','Arunachalam','Temple and hill','temple',['Visit Arunachaleswarar Temple for darshan.','Walk the approximately 14 km Girivalam together.']],
- ['12','White Town','The city by the sea','white',['Reach Pondicherry at 3:00 PM, check in and rent two scooters.','Explore French Colony, then spend sunset and twilight at Rock Beach.','Go café hopping and explore the nightlife before returning to the hotel.']],
- ['13','Coast & boats','Sunrise, mangroves and Eden','serenity',['Watch the sunrise at Serenity Beach, then have breakfast and check out.','Take the local mangrove boat tour at 10:00 AM and visit Eden Beach from 1:00 to 4:00 PM.','Return the scooters, collect luggage and depart for Hyderabad at 7:00 PM.']],
+ ['12','White Town','The city by the sea','white',['Explore French Colony and take photos in White Town.','Spend sunset and twilight at Rock Beach.','Finish the day with cafés, dinner and Pondicherry nightlife.']],
+ ['13','Coast & boats','A day by the water','serenity',['Watch the sunrise at Serenity Beach.','Take a local mangrove forest boat tour.','Explore Eden Beach before leaving for Hyderabad.']],
  ['14','Home','Back in Hyderabad','hyderabad',['Reach Hyderabad.','End of the planned journey.']]
 ];
 const cafes=[
@@ -16,27 +16,14 @@ const cafes=[
 ];
 bindMenu();
 DecemberDirectory.mountCards($('#arunachalam-places'),places.slice(0,2));
-const pondicherryPlaces = places.slice(2);
-DecemberDirectory.mountCards($('#pondicherry-places'),pondicherryPlaces.filter(place => place[6] !== 'Extra places'));
-DecemberDirectory.mountCards($('#pondicherry-extra-places'),pondicherryPlaces.filter(place => place[6] === 'Extra places'));
+DecemberDirectory.mountCards($('#pondicherry-places'),places.slice(2));
 DecemberDirectory.restorePlaceLink();
 
 $('#cafes').innerHTML=cafes.map(([name,copy,q,id])=>'<article>'+(id?img(id):'')+'<h3>'+name+'</h3><p>'+copy+'</p><a class="under" target="_blank" rel="noopener noreferrer" href="'+mapLink(q)+'">Find on Maps</a></article>').join('');
 const dayButtons=plan.map(([d,short],i)=>{const b=document.createElement('button');b.innerHTML='<strong>DEC '+d+'</strong><span>'+short+'</span>';b.onclick=()=>selectDay(i,true);$('#dates').append(b);return b;});
-function selectDay(index, animate = false) {
-  const [date,,title,photo,items] = plan[index];
-  const selectedDay = $('#day');
-  const scheduleLink = date === '12' || date === '13'
-    ? '<a class="under day-schedule-link" href="/pondicherry/#day-'+date+'">See the full schedule for December '+date+'</a>'
-    : '';
-  selectedDay.toggleAttribute('data-day-selected', animate);
-  dayButtons.forEach((button,i) => button.setAttribute('aria-pressed',String(i === index)));
-  selectedDay.innerHTML = '<div class="day-copy"><p class="eyebrow">DECEMBER '+date+
-    '</p><h3>'+title+'</h3><ul>'+items.map(item => '<li>'+item+'</li>').join('')+
-    '</ul>'+scheduleLink+'</div>'+img(photo);
-}
+function selectDay(i,animate=false){const [d,,title,id,lines]=plan[i];$('#day').toggleAttribute('data-day-selected',animate);dayButtons.forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));$('#day').innerHTML='<div class="day-copy"><p class="eyebrow">DECEMBER '+d+'</p><h3>'+title+'</h3><ul>'+lines.map(l=>'<li>'+l+'</li>').join('')+'</ul></div>'+img(id);}
 selectDay(0);
-const groups=['All stops','Arunachalam','White Town','North-side beaches','South-side & boating','Extra places'];let filter=groups[0],picked=0,mapLoaded=false;
+const groups=['All stops','Arunachalam','White Town','North-side beaches','South-side & boating'];let filter=groups[0],picked=0,mapLoaded=false;
 const filterBtns=groups.map(g=>{const b=document.createElement('button');b.textContent=g;b.onclick=()=>{filter=g;if(g!==groups[0]&&places[picked][6]!==g)picked=places.findIndex(p=>p[6]===g);renderMap(true);};$('#map-filters').append(b);return b;});
 function renderMap(refreshList=true){const p=places[picked];filterBtns.forEach((b,i)=>b.setAttribute('aria-pressed',String(groups[i]===filter)));
  if(refreshList){$('#map-list').replaceChildren();places.forEach((v,i)=>{if(filter!==groups[0]&&filter!==v[6])return;const b=document.createElement('button');b.dataset.place=i;b.textContent=v[1];b.onclick=()=>{picked=i;renderMap(false);};$('#map-list').append(b);});}
